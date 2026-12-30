@@ -8,12 +8,12 @@ Todas as páginas do @calazans.ia ficam aqui. HTML, CSS e JavaScript puros: não
 | [/mentoria](https://calazans.pro/mentoria) | `mentoria.html`, `mentoria.js` | Formulário em quatro passos |
 | [/repositorios](https://calazans.pro/repositorios) | `repositorios.html`, `entrar.js`, `busca.js`, `repos.js` | Cadastro que abre a lista, com busca. **A lista fica em `repos.js`**: postou outro, copie uma linha |
 | [/maquina-de-reels](https://calazans.pro/maquina-de-reels) | `maquina-de-reels.html` | Produtos, com a dificuldade de 0 a 5 (`data-nota`) |
-| [/painel](https://calazans.pro/painel/) | `painel/index.html`, `painel/painel.js` | Página de vendas do Painel de Reels |
+| [/painel](https://calazans.pro/painel/) | `painel/index.html`, `painel/venda.css`, `painel/venda.js` | Página de vendas do Painel de Reels |
 | [/painel/baixar](https://calazans.pro/painel/baixar) | `painel/baixar.html` | Para quem já pagou: cria a senha e baixa |
 
 As quatro primeiras usam `estilo.css` e `midia/`. As do painel têm os seus, dentro de `painel/`.
 
-- **Link de compra:** `COMPRAR`, no começo de `painel/painel.js`. Abre o checkout da Kiwify.
+- **Link de compra:** `COMPRAR`, no começo de `painel/venda.js`. Abre o checkout da Kiwify.
 - **Aparecer no Google:** apague a linha `noindex` de cada página.
 - **Ver no computador:** `python -m http.server 8791` e abra http://localhost:8791/. Abrindo o arquivo direto, a troca de fundo da página de vendas não funciona.
 - Os endereços antigos (`calazansgr.github.io/painel-reels-vendas`) trazem a pessoa para cá.
