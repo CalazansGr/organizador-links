@@ -31,6 +31,7 @@
       const d = Object.fromEntries(new FormData(f)); d.novidades = !!d.novidades;
       const r = await fetch(ENVIO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).erro);
+      if (d.novidades) fetch(ENVIO.replace(/mentoria$/, 'contatos'), { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome: d.nome, email: d.email, telefone: d.telefone, origem: 'mentoria' }) }).catch(() => {});
       f.hidden = true; const p = document.querySelector('.pronto'); p.hidden = false; scrollTo(0, 0); p.focus();
     } catch (z) {
       erro.textContent = (z.message && !/fetch/i.test(z.message) && z.message !== 'undefined' ? z.message : 'Não consegui enviar.') + ' O que você escreveu continua aqui. Tente de novo ou me chame no WhatsApp.';

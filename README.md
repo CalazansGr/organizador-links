@@ -7,6 +7,7 @@ A página da bio do @calazans.ia, no estilo Linktree. HTML, CSS e JavaScript pur
 | `index.html` | Os botões: Mentoria, Repositórios grátis, Máquina de Reels, WhatsApp e E-mail |
 | `mentoria.html`, `mentoria.js` | Formulário em quatro passos |
 | `repositorios.html`, `busca.js`, `repos.js` | Repositórios já postados, com busca e assuntos. **A lista fica em `repos.js`**: postou outro, copie uma linha |
+| `entrar.js` | Cadastro (nome, e-mail e celular) que abre a lista de repositórios |
 | `maquina-de-reels.html` | Produtos, com a dificuldade de 0 a 5 (`data-nota`) |
 | `estilo.css` | Cores e letras |
 | `CNAME` | O endereço, calazans.pro |
