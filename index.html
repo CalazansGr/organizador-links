@@ -15,23 +15,67 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body class="inicio">
 <main>
 <header class="eu">
-  <img src="midia/calazans.webp" width="104" height="104" alt="Foto do Calazans">
-  <h1>Calazans</h1>
-  <p>Eu mostro como usar IA para trabalhar menos e criar mais.</p>
+  <img src="midia/calazans.webp" width="84" height="84" alt="Foto do Calazans">
+  <div><h1>Calazans</h1>
+  <p>Eu mostro como usar IA para trabalhar menos e criar mais.</p></div>
 </header>
-<ul class="links">
-  <li><a class="link" href="mentoria.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v10.500h-8.500L7 20v-4H4zM8.500 10.700h7"/></svg><span><b>Mentoria</b><small>Me conte o seu projeto</small></span></a></li>
-  <li><a class="link" href="repositorios.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7.500 4 12l4.500 4.500M15.500 7.500 20 12l-4.500 4.500M13.300 5l-2.600 14"/></svg><span><b>Repositórios grátis</b><small>Os que já mostrei no Instagram</small></span></a></li>
-  <li><a class="link" href="maquina-de-reels.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M10.300 9v6l5-3z"/></svg><span><b>Máquina de Reels</b><small>As ferramentas que eu uso</small></span></a></li>
-  <li><a class="link zap" href="https://wa.me/5521976352321"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 18.800zM9.200 8.700c-.5 2.700 3.300 6.500 6 6l.3-1.700-1.900-.8-.9.900a5 5 0 0 1-1.900-1.900l.9-.9-.8-1.900z"/></svg><span><b>WhatsApp</b><small>(21) 97635-2321</small></span></a></li>
-  <li><a class="link" href="mailto:contato@calazans.pro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg><span><b>E-mail</b><small>contato@calazans.pro</small></span></a></li>
-</ul>
-<a class="insta" href="https://www.instagram.com/calazans.ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.700"/><path d="M16.600 7.400h.01"/></svg>@calazans.ia</a>
+
+<!-- ========== Produtos ========== -->
+<section class="cartoes" aria-label="Produtos">
+<article class="cartao laranja">
+  <img src="midia/arte-painel.webp" width="660" height="1100" alt="Vídeos prontos, uma agenda marcada e uma mensagem respondida">
+  <div>
+    <p class="selo">Postagem automática</p>
+    <h2>Painel de <em>Reels</em></h2>
+    <p>O Claude faz o vídeo e você aprova. Com o Instagram ligado, ele posta no horário.</p>
+    <div class="mini" data-nota="4"><span class="degraus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Dificuldade 4 de 5</div>
+    <p class="valor"><small>pagamento único</small>R$ 56,97</p>
+    <a class="bt" href="painel/">Quero o painel<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></a>
+    <a class="elo" href="maquina-de-reels.html">O que preciso ter?</a>
+  </div>
+</article>
+<!-- Quando a skill lançar: troque o selo, ponha o preço como no painel e o link do checkout no botão -->
+<article class="cartao verde">
+  <img src="midia/arte-skill.webp" width="660" height="1100" alt="Um botão de play cercado de vídeos prontos">
+  <div>
+    <p class="selo">Em breve</p>
+    <h2>Skill de <em>edição de vídeo</em></h2>
+    <p>Você joga no Claude e já começa a produzir vídeo.</p>
+    <div class="mini" data-nota="0"><span class="degraus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Dificuldade 0 de 5</div>
+    <a class="bt" href="https://wa.me/5521976352321?text=Oi!%20Me%20avisa%20quando%20a%20skill%20de%20edi%C3%A7%C3%A3o%20sair%3F">Me avise<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></a>
+  </div>
+</article>
+</section>
+
+<!-- ========== Quadrados ========== -->
+<nav class="quadros" aria-label="Contato e conteúdo">
+  <a class="q-mentoria" href="mentoria.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v10.500h-8.500L7 20v-4H4zM8.500 10.700h7"/></svg><span><b>Mentoria</b>Me conte o seu projeto</span></a>
+  <a class="q-repos" href="repositorios.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7.500 4 12l4.500 4.500M15.500 7.500 20 12l-4.500 4.500M13.300 5l-2.600 14"/></svg><span><b>Repositórios</b>Grátis, com busca</span></a>
+  <a class="q-zap" href="https://wa.me/5521976352321"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 18.800zM9.200 8.700c-.5 2.700 3.300 6.500 6 6l.3-1.700-1.900-.8-.9.900a5 5 0 0 1-1.900-1.900l.9-.9-.8-1.900z"/></svg><span><b>WhatsApp</b>Fale comigo</span></a>
+  <a class="q-insta" href="https://www.instagram.com/calazans.ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.700"/><path d="M16.600 7.400h.01"/></svg><span><b>Instagram</b>@calazans.ia</span></a>
+</nav>
+
+<!-- ========== E-mail ========== -->
+<section class="carta" aria-labelledby="t-carta">
+  <form id="carta" novalidate>
+    <h2 id="t-carta">Me mande um e-mail</h2>
+    <div class="dupla">
+      <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" maxlength="120" required></div>
+      <div class="campo"><label for="email">Seu e-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+    </div>
+    <div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="5" maxlength="4000" required></textarea></div>
+    <div class="mel" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div>
+    <p class="erro" role="alert"></p>
+    <button class="bt" id="vai">Mandar e-mail</button>
+  </form>
+  <div class="foi" tabindex="-1" hidden><h2>Mensagem enviada.</h2><p>Vou responder no seu e-mail.</p></div>
+</section>
 </main>
+<script src="carta.js?v=2"></script>
 </body>
 </html>

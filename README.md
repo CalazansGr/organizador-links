@@ -4,7 +4,7 @@ Todas as páginas do @calazans.ia ficam aqui. HTML, CSS e JavaScript puros: não
 
 | Endereço | Arquivos | O que é |
 |---|---|---|
-| [calazans.pro](https://calazans.pro) | `index.html` | Os botões, no estilo Linktree |
+| [calazans.pro](https://calazans.pro) | `index.html`, `carta.js` | Os dois produtos, os quadrados e o "Me mande um e-mail" |
 | [/mentoria](https://calazans.pro/mentoria) | `mentoria.html`, `mentoria.js` | Formulário em quatro passos |
 | [/repositorios](https://calazans.pro/repositorios) | `repositorios.html`, `entrar.js`, `busca.js`, `repos.js` | Cadastro que abre a lista, com busca. **A lista fica em `repos.js`**: postou outro, copie uma linha |
 | [/maquina-de-reels](https://calazans.pro/maquina-de-reels) | `maquina-de-reels.html` | Produtos, com a dificuldade de 0 a 5 (`data-nota`) |
