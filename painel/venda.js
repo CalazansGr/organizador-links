@@ -1,5 +1,5 @@
-/* Página de venda do Painel de Reels. COMPRAR é o checkout da Kiwify. */
-const COMPRAR = 'https://pay.kiwify.com.br/inxu0uZ?utm_source=pagina-de-vendas';
+/* Página do Painel de Reels. O acesso é por lista de espera: ENVIO é a função que guarda o pedido e manda o e-mail. */
+const ENVIO = 'https://zspjpcjrrzxxsfilvdbr.supabase.co/functions/v1/espera';
 
 (() => {
   'use strict';
@@ -7,10 +7,27 @@ const COMPRAR = 'https://pay.kiwify.com.br/inxu0uZ?utm_source=pagina-de-vendas';
   const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), dois = (n) => String(Math.floor(n)).padStart(2, '0');
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ver = (e, f, t = .35) => new IntersectionObserver(([x]) => f(x.isIntersecting), { threshold: t }).observe(e);
-  $$('[data-comprar]').forEach((a) => { a.href = COMPRAR; });
+
+  /* ---------- Lista de espera ---------- */
+  const f = $('#fEspera'), foi = $('.foi'), erro = $('.erro', f), vai = $('.bt', f), rotulo = vai.textContent;
+  const ruim = (c) => !c.value.trim() ? 'Preencha este campo para continuar.' : c.name === 'telefone' ? c.value.replace(/\D/g, '').length < 10 && 'Coloque o número com o DDD.' : !c.checkValidity() && 'Confira o e-mail.';
+  f.addEventListener('input', () => { erro.textContent = ''; });
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (vai.disabled) return;
+    for (const c of $$('[required]', f)) { const m = ruim(c); if (m) { erro.textContent = m; c.focus(); return; } }
+    vai.disabled = true; vai.textContent = 'Enviando…';
+    let falha = 'Não consegui enviar. Confira a internet e tente de novo.';
+    try {
+      const r = await fetch(ENVIO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+      if (r.ok) { f.hidden = true; foi.hidden = false; foi.focus({ preventScroll: true }); $('#espera').scrollIntoView(); return; }
+      falha = (await r.json().catch(() => ({}))).erro || 'Não consegui enviar. Tente de novo.';
+    } catch (z) { /* sem internet: fica a mensagem de cima */ }
+    erro.textContent = falha; vai.disabled = false; vai.textContent = rotulo;
+  });
 
   /* ---------- Fitas, mural e telas ---------- */
-  const FITA = 'R$ 56,97 uma vez só ✦ Sem mensalidade do painel ✦ 7 dias de garantia ✦ Você aprova, a IA posta ✦ ';
+  const FITA = 'Lista de espera aberta ✦ Sem abrir editor ✦ Você aprova, a IA posta ✦ Responde o direct por você ✦ ';
   $$('.fitas p').forEach((p) => { p.innerHTML = `<span>${FITA.repeat(12)}</span>`; });
   const MURAL = ['aluguel', 'bombar', 'leis', 'ultron', 'genia', 'youtube', 'concorrente', 'mapas', 'wifi', 'pdf', 'equipe', 'fone'];
   $('.fila').innerHTML = [...MURAL, ...MURAL].map((n, i) => `<video muted loop playsinline preload="none" poster="midia/estilos/${n}.webp" data-src="midia/estilos/${n}.mp4" ${i >= MURAL.length ? 'aria-hidden="true"' : 'aria-label="Vídeo feito com IA"'}></video>`).join('');
@@ -110,7 +127,7 @@ const COMPRAR = 'https://pay.kiwify.com.br/inxu0uZ?utm_source=pagina-de-vendas';
 
   /* ---------- Entrada suave de cada parte ---------- */
   const surge = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('vi'); surge.unobserve(x.target); } }), { rootMargin: '0px 0px -6% 0px' });
-  $$('.sec>h2,.sec>.sub,.passos li,.bonus article,.cam article,.lista,.of,.selo,.foto').forEach((e) => { e.classList.add('r'); surge.observe(e); });
+  $$('.sec>h2,.sec>.sub,.passos li,.bonus article,.cam article,.lista,.of,.foto').forEach((e) => { e.classList.add('r'); surge.observe(e); });
   /* Celular em economia de bateria só toca depois de um toque */
   addEventListener('pointerdown', () => { if (calmo) return; $$('.h-video video,.fila video').forEach((v) => { const r = v.getBoundingClientRect(); if (v.paused && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) tocar(v); }); if (edVe) (passo === 4 ? vP : vB).play().catch(() => {}); }, { passive: true });
 })();
