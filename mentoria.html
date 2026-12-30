@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentoria com o Calazans</title>
+<meta name="description" content="Conte o seu projeto. Se fizer sentido, marcamos uma reunião.">
+<meta name="theme-color" content="#000000">
+<!-- Em teste: não aparece no Google. Para liberar, apague a linha abaixo. -->
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Mentoria com o Calazans">
+<meta property="og:description" content="Conte o seu projeto. Se fizer sentido, marcamos uma reunião.">
+<meta property="og:image" content="https://calazans.pro/midia/calazans.webp">
+<link rel="icon" href="midia/calazans.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6 8.500 12l6 6"/></svg><img src="midia/calazans.webp" width="34" height="34" alt="">Calazans</a></header>
+<main class="estreita">
+<form id="f" novalidate>
+  <div class="anda" aria-hidden="true"><i></i></div>
+
+  <fieldset data-passo><legend><h1>O que você precisa?</h1></legend>
+    <div class="ops"><label class="op"><input type="radio" name="precisa" value="site" required><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M3.500 9.500h17"/></svg><span>Site ou sistema</span></label><label class="op"><input type="radio" name="precisa" value="automacao" required><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3.500 5.500 13.500H12l-1 7 7.500-10H12z"/></svg><span>Automação com IA no meu negócio</span></label><label class="op"><input type="radio" name="precisa" value="acompanhamento" required><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.500" r="3.300"/><path d="M3 19c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500M15.500 5.500a3.300 3.300 0 0 1 0 6M17.500 14c2.200.7 3.500 2.600 3.500 5"/></svg><span>Acompanhamento comigo</span></label><label class="op"><input type="radio" name="precisa" value="instalar" required><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.500m-4.500-4 4.500 4.500 4.500-4.500M5 19.500h14"/></svg><span>Ajuda para instalar algo</span></label><label class="op"><input type="radio" name="precisa" value="outro" required><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h1M11.500 12h1M18 12h1" stroke-width="2.600"/></svg><span>Outra coisa</span></label></div></fieldset>
+
+  <fieldset data-passo hidden><legend><h1>Me conte o seu projeto</h1></legend>
+    <div class="campo"><label for="projeto">Qual é a ideia?</label><textarea id="projeto" name="projeto" rows="6" maxlength="3000" required placeholder="Ex.: tenho uma clínica e quero que a IA marque as consultas pelo WhatsApp."></textarea></div>
+    <div class="campo"><label for="resultado">O que precisa acontecer para ter valido a pena?</label><textarea id="resultado" name="resultado" rows="3" maxlength="1500" required></textarea></div></fieldset>
+
+  <fieldset data-passo hidden><legend><h1>Quanto você quer investir?</h1></legend>
+    <div class="ops duas"><label class="op"><input type="radio" name="investimento" value="ate-1" required><span>Até R$ 1 mil</span></label><label class="op"><input type="radio" name="investimento" value="1-3" required><span>R$ 1 a 3 mil</span></label><label class="op"><input type="radio" name="investimento" value="3-7" required><span>R$ 3 a 7 mil</span></label><label class="op"><input type="radio" name="investimento" value="7-15" required><span>R$ 7 a 15 mil</span></label><label class="op"><input type="radio" name="investimento" value="15-25" required><span>R$ 15 a 25 mil</span></label><label class="op"><input type="radio" name="investimento" value="nao-sei" required><span>Ainda não sei</span></label></div></fieldset>
+
+  <fieldset data-passo hidden><legend><h1>Como eu falo com você?</h1></legend>
+    <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" maxlength="120" required></div>
+    <div class="campo"><label for="telefone">WhatsApp, com DDD</label><input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required></div>
+    <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+    <label class="caixa"><input type="checkbox" name="novidades"><span>Quero receber novidades por e-mail</span></label>
+    <p class="fino">Uso os seus dados só para responder sobre o seu projeto. Para apagar, escreva para contato@calazans.pro.</p>
+    <div class="mel" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div></fieldset>
+
+  <p class="erro" role="alert"></p>
+  <div class="acoes"><button type="button" class="bt bt-claro" id="volta" hidden>Voltar</button><button class="bt" id="vai">Continuar</button></div>
+</form>
+<section class="pronto" hidden tabindex="-1"><h1>Recebi o seu formulário.</h1><p>Vou ler com calma e te chamo no WhatsApp ou no e-mail para marcar a nossa reunião.</p><a class="bt bt-claro" href="./">Voltar ao início</a></section>
+<noscript><p>Ligue o JavaScript ou escreva para contato@calazans.pro.</p></noscript>
+</main>
+<script src="mentoria.js"></script>
+</body>
+</html>

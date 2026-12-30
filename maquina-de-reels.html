@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Máquina de Reels</title>
+<meta name="description" content="As duas formas de fazer Reels com o Claude, com a dificuldade de verdade de cada uma.">
+<meta name="theme-color" content="#000000">
+<!-- Em teste: não aparece no Google. Para liberar, apague a linha abaixo. -->
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Máquina de Reels">
+<meta property="og:description" content="As duas formas de fazer Reels com o Claude, com a dificuldade de verdade de cada uma.">
+<meta property="og:image" content="https://calazans.pro/midia/calazans.webp">
+<link rel="icon" href="midia/calazans.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6 8.500 12l6 6"/></svg><img src="midia/calazans.webp" width="34" height="34" alt="">Calazans</a></header>
+<main class="larga">
+<h1>Máquina de Reels</h1>
+<p class="abre">Duas formas de fazer Reels com o Claude. A dificuldade é o quanto você vai pôr a mão na massa para instalar.</p>
+<div class="produtos">
+
+<!-- ========== Painel de Reels ========== -->
+<article class="produto" aria-labelledby="p-painel">
+  <div class="vitrine"><img src="midia/painel.webp" width="1280" height="800" alt="Tela do Painel de Reels com doze vídeos esperando aprovação"><div class="celular"><video muted loop playsinline autoplay preload="metadata" poster="midia/video-pronto.webp" src="midia/video-pronto.mp4" aria-label="Um vídeo feito pelo painel"></video></div></div>
+  <div class="texto">
+    <h2 id="p-painel">Painel de Reels</h2>
+    <p>Mostre um vídeo de que você gostou e diga o assunto. O Claude faz um parecido e você aprova. Com o Instagram ligado, ele posta no horário e responde o direct sozinho.</p>
+    <div class="nota" data-nota="4"><div class="degraus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p><b>Dificuldade 4 de 5</b>Mão na massa, com o Claude guiando</p></div>
+    <p class="preco"><b>R$ 56,97</b><span>uma vez só, com 7 dias de garantia</span></p>
+    <div class="acoes"><a class="bt" href="https://pay.kiwify.com.br/inxu0uZ?utm_source=calazans.pro">Quero o painel</a><a class="elo" href="https://calazansgr.github.io/painel-reels-vendas/">Ver como funciona</a></div>
+    <details><summary>A parte que ninguém te conta</summary><p>Esse é o segredo de quem publica todo dia e responde o direct no automático. Só que não é apertar um botão. Você vai criar contas, copiar chaves e seguir passos com cara de programação.</p><p>Você não precisa saber programar. O Claude diz onde clicar, você manda um print e ele mostra o próximo passo. Precisa é de um pouco de paciência.</p></details>
+    <details><summary>O que você precisa ter</summary><ul><li>Um computador com Windows</li><li>Uma conta do Google Drive</li><li>Uma assinatura do Claude, paga à parte</li><li>Se quiser voz narrada, uma conta de voz, também à parte</li><li>Para postar sozinho, uma conta no Supabase e o seu Instagram ligado à Meta. É a parte mais trabalhosa. Sem ela, você baixa o vídeo e posta pelo celular</li></ul></details>
+  </div>
+</article>
+
+<!-- ========== Skill de edição: quando lançar, troque o selo pelo preço e o botão pelo checkout ========== -->
+<article class="produto breve" aria-labelledby="p-edicao">
+  <div class="texto">
+    <p class="selo">Estou preparando</p>
+    <h2 id="p-edicao">Skill de edição de vídeo</h2>
+    <p>Você joga no Claude e começa a produzir. Ela lê o vídeo que você quer de referência, ajuda a montar o seu, escreve o roteiro e olha o que os concorrentes estão fazendo.</p>
+    <div class="nota" data-nota="0"><div class="degraus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p><b>Dificuldade 0 de 5</b>Jogou no Claude, começou</p></div>
+    <div class="acoes"><a class="bt bt-claro" href="https://wa.me/5521976352321?text=Oi!%20Me%20avisa%20quando%20a%20skill%20de%20edi%C3%A7%C3%A3o%20sair%3F">Me avise quando sair</a></div>
+  </div>
+</article>
+
+</div>
+</main>
+<script>
+/* Quem pediu menos movimento vê a foto parada; fora da tela o vídeo descansa */
+(() => {
+  const v = document.querySelector('.celular video');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.autoplay = false; v.pause(); return; }
+  new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe(v);
+})();
+</script>
+</body>
+</html>
