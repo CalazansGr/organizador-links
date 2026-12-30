@@ -4,7 +4,7 @@ Todas as páginas do @calazans.ia ficam aqui. HTML, CSS e JavaScript puros: não
 
 | Endereço | Arquivos | O que é |
 |---|---|---|
-| [calazans.pro](https://calazans.pro) | `index.html`, `carta.js` | Os dois produtos, os quadrados e o "Me mande um e-mail" |
+| [calazans.pro](https://calazans.pro) | `index.html`, `carta.js` | Os quadrados e o "Me mande um e-mail". Os cartões do Painel e da Skill saíram em 30/12/2026, por enquanto: para trazer de volta, pegue a parte "Produtos" do `index.html` no commit `01937de` |
 | [/mentoria](https://calazans.pro/mentoria) | `mentoria.html`, `mentoria.js` | Formulário em quatro passos |
 | [/repositorios](https://calazans.pro/repositorios) | `repositorios.html`, `entrar.js`, `busca.js`, `repos.js` | Cadastro que abre a lista, com busca. **A lista fica em `repos.js`**: postou outro, copie uma linha |
 | [/maquina-de-reels](https://calazans.pro/maquina-de-reels) | `maquina-de-reels.html` | Produtos, com a dificuldade de 0 a 5 (`data-nota`) |
