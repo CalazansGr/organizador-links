@@ -1,17 +1,20 @@
-# Organizador de links: calazans.pro
+# calazans.pro
 
-A página da bio do @calazans.ia, no estilo Linktree. HTML, CSS e JavaScript puros, sem instalar nada.
+Todas as páginas do @calazans.ia ficam aqui. HTML, CSS e JavaScript puros: não precisa instalar nada. O que é enviado para a `main` entra no ar sozinho.
 
-| Arquivo | O que é |
-|---|---|
-| `index.html` | Os botões: Mentoria, Repositórios grátis, Máquina de Reels, WhatsApp e E-mail |
-| `mentoria.html`, `mentoria.js` | Formulário em quatro passos |
-| `repositorios.html`, `busca.js`, `repos.js` | Repositórios já postados, com busca e assuntos. **A lista fica em `repos.js`**: postou outro, copie uma linha |
-| `entrar.js` | Cadastro (nome, e-mail e celular) que abre a lista de repositórios |
-| `maquina-de-reels.html` | Produtos, com a dificuldade de 0 a 5 (`data-nota`) |
-| `estilo.css` | Cores e letras |
-| `CNAME` | O endereço, calazans.pro |
+| Endereço | Arquivos | O que é |
+|---|---|---|
+| [calazans.pro](https://calazans.pro) | `index.html` | Os botões, no estilo Linktree |
+| [/mentoria](https://calazans.pro/mentoria) | `mentoria.html`, `mentoria.js` | Formulário em quatro passos |
+| [/repositorios](https://calazans.pro/repositorios) | `repositorios.html`, `entrar.js`, `busca.js`, `repos.js` | Cadastro que abre a lista, com busca. **A lista fica em `repos.js`**: postou outro, copie uma linha |
+| [/maquina-de-reels](https://calazans.pro/maquina-de-reels) | `maquina-de-reels.html` | Produtos, com a dificuldade de 0 a 5 (`data-nota`) |
+| [/painel](https://calazans.pro/painel/) | `painel/index.html`, `painel/painel.js` | Página de vendas do Painel de Reels |
+| [/painel/baixar](https://calazans.pro/painel/baixar) | `painel/baixar.html` | Para quem já pagou: cria a senha e baixa |
 
+As quatro primeiras usam `estilo.css` e `midia/`. As do painel têm os seus, dentro de `painel/`.
+
+- **Link de compra:** `COMPRAR`, no começo de `painel/painel.js`. Abre o checkout da Kiwify.
 - **Aparecer no Google:** apague a linha `noindex` de cada página.
-- **Ver no computador:** `python -m http.server 8791` e abra http://localhost:8791/.
-- Só entra na página o que o produto faz de verdade.
+- **Ver no computador:** `python -m http.server 8791` e abra http://localhost:8791/. Abrindo o arquivo direto, a troca de fundo da página de vendas não funciona.
+- Os endereços antigos (`calazansgr.github.io/painel-reels-vendas`) trazem a pessoa para cá.
+- `CNAME` é o endereço do site. Não apague.
