@@ -138,7 +138,7 @@
 
   const capa = (v) => {
     const d = cria('div', 'capa'), f = cria('img'), b = cria('button', '', 'Iniciar conversa');
-    f.src = 'midia/calazans.webp'; f.alt = ''; b.type = 'button'; v.capa = true;
+    f.src = 'midia/calazans.webp?v=2'; f.alt = ''; b.type = 'button'; v.capa = true;
     b.onclick = () => { v.capa = false; tira(v, d); janela.classList.remove('na-capa'); pergunta(v); };
     d.append(f, cria('h3', '', 'Pronto para começarmos?'), cria('p', '', 'É um bate-papo rápido e natural.'), b); poe(v, d); b.focus({ preventScroll: true });
   };
