@@ -113,7 +113,7 @@
     } catch { falha = 'Não consegui enviar.'; }
     tira(v, pontos);
     if (!falha) {
-      if (d.novidades) post('contatos', { nome: d.nome, email: d.email, telefone: d.telefone, origem: 'mentoria' }).catch(() => {});
+      if (d.novidades) post('contatos', { nome: d.nome, email: d.email, telefone: d.telefone, origem: 'mentoria' }).then((r) => { if (r.ok) localStorage.setItem('calazans-repos', '1'); }).catch(() => {}); /* já deixou o contato: os repositórios abrem direto */
       await diz(v, v.rot.fim); v.fim = true; opcoes(v, [['Voltar para a página', () => janela.close()]]); return;
     }
     await diz(v, [`${falha} O que você escreveu continua aqui.`]); v.vez = true;
