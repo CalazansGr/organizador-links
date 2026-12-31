@@ -11,7 +11,7 @@ Todas as páginas do @calazans.ia ficam aqui. HTML, CSS e JavaScript puros: não
 | [/painel](https://calazans.pro/painel/) | `painel/index.html`, `painel/venda.css`, `painel/venda.js` | Página do Painel de Reels, com a lista de espera |
 | [/painel/baixar](https://calazans.pro/painel/baixar) | `painel/baixar.html` | Para quem tem acesso liberado: cria a senha e baixa |
 
-Repositórios e Máquina de Reels usam `estilo.css` e `midia/`. A inicial tem o seu `inicio.css`. As do painel têm os seus, dentro de `painel/`.
+Repositórios e Máquina de Reels usam `estilo.css` e `midia/`. A inicial tem o seu `inicio.css`. As imagens `midia/breve-*.webp` são geradas fora daqui, em `LOJA IA/identidade/em-breve`. As do painel têm os seus, dentro de `painel/`.
 
 - **Lista de espera:** o formulário fica em `painel/index.html` (`#espera`) e envia para `ENVIO`, no começo de `painel/venda.js`. O painel não é vendido.
 - **Aparecer no Google:** apague a linha `noindex` de cada página.

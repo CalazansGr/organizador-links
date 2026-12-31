@@ -29,11 +29,13 @@ h1{font-size:2rem}main>header p{font-size:1.0625rem;color:#d6d6d6;max-width:29ch
 
 section{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}
 section>h2{font-size:1.25rem}section>h2 a:hover{text-decoration:underline;text-underline-offset:5px}
-.produtos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.produtos img{width:100%;height:auto;aspect-ratio:4/5;border-radius:22px;object-position:50% 30%}
-.produtos li+li img{object-position:50% 100%}
-.produtos h3{font-size:1.0625rem;margin:12px 0 10px}
-.breve{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--peca2);color:#d6d6d6;font-size:.875rem;font-weight:500}
+/* As imagens saem de LOJA IA/identidade/em-breve/gerar.py. O margin negativo faz a cabeça e o relógio passarem da borda do cartão */
+.produtos{display:grid;grid-template-columns:minmax(0,1fr);gap:58px;padding-top:42px}
+.produtos li>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:0 20px 20px;border-radius:28px;color:#0c0c0c}
+.laranja{background:#ff6a1a}.verde{background:#24d862}
+.produtos img{grid-column:1/-1;width:calc(100% + 40px);height:auto;margin:-17% -20px 0}
+.produtos h3{font-size:1.5rem}
+.breve{padding:9px 16px;border-radius:99px;background:#0c0c0c;color:#fff;font-size:.9375rem;font-weight:600;white-space:nowrap}
 section+div{margin-top:20px}
 
 .linha{display:flex;align-items:center;gap:16px;width:100%;min-height:104px;padding:16px;border-radius:28px;background:var(--peca);transition:background .2s}.linha:hover{background:var(--peca2)}
