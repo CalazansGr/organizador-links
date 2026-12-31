@@ -24,9 +24,10 @@
   };
   const ROTEIROS = {
     mentoria: {
-      envio: 'mentoria',
+      envio: 'mentoria', capa: true, /* capa: a tela "Pronto para começarmos?" */
       passos: [
-        { campo: 'nome', falas: ['Oi! Aqui é o Calazans.', 'Vou te fazer algumas perguntas rápidas para entender o seu projeto. Qual é o seu nome?'], max: 120, dica: 'Seu nome', auto: 'name' },
+        { campo: 'comeco', falas: ['Olá! Responda algumas perguntas rápidas e eu vou te dizer como posso ajudar o seu negócio.'], botoes: [['sim', 'Bora começar 😊']] },
+        { campo: 'nome', falas: ['Qual é o seu nome?'], max: 120, dica: 'Seu nome', auto: 'name' },
         { campo: 'precisa', falas: ['Prazer, {nome}! O que você precisa?'], botoes: [['site', 'Site ou sistema'], ['automacao', 'Automação com IA'], ['acompanhamento', 'Acompanhamento comigo'], ['instalar', 'Ajuda para instalar algo'], ['outro', 'Outra coisa']] },
         { campo: 'projeto', falas: (r) => [PROJETO[r.precisa]], max: 3000, dica: 'Escreva do seu jeito' },
         { campo: 'resultado', falas: ['Entendi. E o que precisa acontecer para ter valido a pena?'], max: 1500, dica: 'Escreva do seu jeito' },
@@ -75,6 +76,7 @@
     }
   };
   const opcoes = (v, lista) => { const d = cria('div', 'botoes'); lista.forEach(([t, faz]) => { const b = cria(typeof faz === 'string' ? 'a' : 'button', '', t); if (typeof faz === 'string') b.href = faz; else { b.type = 'button'; b.onclick = faz; } d.append(b); }); return poe(v, d); };
+  const escolhas = (v, lista) => { const d = opcoes(v, lista); d.classList.add('lista'); d.prepend(cria('p', '', 'Escolha uma opção 👇')); return d; };
 
   const pergunta = async (v) => {
     const p = v.rot.passos[v.n];
@@ -82,9 +84,9 @@
     v.marcas[v.n] = v.nos.length;
     await diz(v, typeof p.falas === 'function' ? p.falas(v.r) : p.falas);
     v.vez = true;
-    if (v.n) { const b = cria('button', 'corrige', 'Corrigir a resposta anterior'); b.type = 'button'; b.onclick = () => volta(v); v.corrige = poe(v, b); }
-    if (p.botoes) { v.lista = opcoes(v, p.botoes.map(([valor, t]) => [t, () => responde(v, valor, t)])); if (v === c && janela.open) falas.focus({ preventScroll: true }); }
-    digita(v, p);
+    if (v.n && v.rot.passos[v.n - 1].campo !== 'comeco') { const b = cria('button', 'corrige', 'Corrigir a resposta anterior'); b.type = 'button'; b.onclick = () => volta(v); v.corrige = poe(v, b); }
+    if (p.botoes) { v.lista = escolhas(v, p.botoes.map(([valor, t]) => [t, () => responde(v, valor, t)])); if (v === c && janela.open) falas.focus({ preventScroll: true }); }
+    digita(v, p); if (v === c) desce();
   };
   const responde = (v, valor, texto) => {
     if (!v.vez) return;
@@ -102,7 +104,7 @@
   const post = (f, d) => fetch(FUNCAO + f, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
   const envia = async (v) => {
     digita(v, null);
-    const d = { ...v.r, site: $('#site').value }; if ('novidades' in d) d.novidades = d.novidades === 'sim';
+    const d = { ...v.r, site: $('#site').value }; delete d.comeco; if ('novidades' in d) d.novidades = d.novidades === 'sim';
     const marca = v.nos.length, pontos = poe(v, cria('div', 'fala pontos')); pontos.append(cria('i'), cria('i'), cria('i'));
     let falha = '';
     try {
@@ -134,12 +136,18 @@
   campo.addEventListener('input', () => { erro.textContent = ''; if (c) c.rascunho = campo.value; cresce(); });
   campo.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
 
+  const capa = (v) => {
+    const d = cria('div', 'capa'), f = cria('img'), b = cria('button', '', 'Iniciar conversa');
+    f.src = 'midia/calazans.webp'; f.alt = ''; b.type = 'button'; v.capa = true;
+    b.onclick = () => { v.capa = false; tira(v, d); janela.classList.remove('na-capa'); pergunta(v); };
+    d.append(f, cria('h3', '', 'Pronto para começarmos?'), cria('p', '', 'É um bate-papo rápido e natural.'), b); poe(v, d); b.focus({ preventScroll: true });
+  };
   const abre = (qual) => {
     let v = guardadas[qual]; const nova = !v || v.fim;
     if (nova) v = guardadas[qual] = { rot: ROTEIROS[qual], n: 0, r: {}, nos: [], marcas: [], tela: { append: (e) => v.nos.push(e) } };
-    c = v; falas.replaceChildren(...v.nos);
+    c = v; falas.replaceChildren(...v.nos); janela.classList.toggle('na-capa', !!v.capa || (nova && !!v.rot.capa));
     if (!janela.open) janela.showModal();
-    if (nova) pergunta(v); else { digita(v, v.vez ? v.rot.passos[v.n] || null : null); falas.scrollTop = falas.scrollHeight; }
+    if (nova && v.rot.capa) capa(v); else if (nova) pergunta(v); else if (v.capa) return; else { digita(v, v.vez ? v.rot.passos[v.n] || null : null); falas.scrollTop = falas.scrollHeight; }
   };
   document.querySelectorAll('[data-conversa]').forEach((b) => b.addEventListener('click', () => abre(b.dataset.conversa)));
   $('#fecha').addEventListener('click', () => janela.close());
