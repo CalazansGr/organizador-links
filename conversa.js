@@ -30,7 +30,7 @@
         { campo: 'nome', falas: ['Qual é o seu nome?'], max: 120, dica: 'Seu nome', auto: 'name' },
         { campo: 'precisa', falas: ['Prazer, {nome}! O que você precisa?'], botoes: [['site', 'Site ou sistema'], ['automacao', 'Automação com IA'], ['acompanhamento', 'Acompanhamento comigo'], ['instalar', 'Ajuda para instalar algo'], ['outro', 'Outra coisa']] },
         { campo: 'projeto', falas: (r) => [PROJETO[r.precisa]], max: 3000, dica: 'Escreva do seu jeito' },
-        { campo: 'resultado', falas: ['Entendi. E o que precisa acontecer para ter valido a pena?'], max: 1500, dica: 'Escreva do seu jeito' },
+        { campo: 'resultado', falas: ['Qual o resultado que você espera obter?'], max: 1500, dica: 'Escreva do seu jeito' },
         { campo: 'investimento', falas: ['Quanto você pensa em investir?'], botoes: [['ate-1', 'Até R$ 1 mil'], ['1-3', 'R$ 1 a 3 mil'], ['3-7', 'R$ 3 a 7 mil'], ['7-15', 'R$ 7 a 15 mil'], ['15-25', 'R$ 15 a 25 mil'], ['nao-sei', 'Ainda não sei']] },
         { campo: 'telefone', falas: ['Estamos acabando, {nome}. Qual é o seu WhatsApp, com DDD?'], tipo: 'tel', max: 30, dica: '(21) 90000-0000', auto: 'tel' },
         { ...EMAIL, falas: ['E o seu e-mail? Mando uma confirmação para lá.', 'Uso os seus dados só para responder sobre o seu projeto.'] },
@@ -143,7 +143,7 @@
     d.append(f, cria('h3', '', 'Pronto para começarmos?'), cria('p', '', 'É um bate-papo rápido e natural.'), b); poe(v, d); b.focus({ preventScroll: true });
   };
   const abre = (qual) => {
-    let v = guardadas[qual]; const nova = !v || v.fim;
+    let v = guardadas[qual]; const nova = !v || !!v.fim; /* sempre true ou false: com undefined, o toggle abaixo inverteria a cada abertura e sumiria com o campo de escrever */
     if (nova) v = guardadas[qual] = { rot: ROTEIROS[qual], n: 0, r: {}, nos: [], marcas: [], tela: { append: (e) => v.nos.push(e) } };
     c = v; falas.replaceChildren(...v.nos); janela.classList.toggle('na-capa', !!v.capa || (nova && !!v.rot.capa));
     if (!janela.open) janela.showModal();
