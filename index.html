@@ -2,53 +2,88 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Calazans</title>
-<meta name="description" content="Mentoria, repositórios grátis e contato direto comigo.">
-<meta name="theme-color" content="#000000">
+<meta name="description" content="Me conte o seu projeto e eu te digo como a IA pode ajudar.">
+<meta name="theme-color" content="#0c0c0c">
 <!-- Em teste: não aparece no Google. Para liberar, apague a linha abaixo. -->
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Calazans">
-<meta property="og:description" content="Mentoria, repositórios grátis e contato direto comigo.">
+<meta property="og:description" content="Me conte o seu projeto e eu te digo como a IA pode ajudar.">
 <meta property="og:image" content="https://calazans.pro/midia/calazans.webp">
 <link rel="icon" href="midia/calazans.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="inicio.css?v=1">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="inicio">
+<body>
 <main>
-<header class="eu">
-  <img src="midia/calazans.webp" width="84" height="84" alt="Foto do Calazans">
-  <div><h1>Calazans</h1>
-  <p>Eu mostro como usar IA para trabalhar menos e criar mais.</p></div>
+<!-- data-vem: o que está dentro entra de fora da tela quando aparece (esq, dir ou baixo) -->
+<header>
+  <div data-vem="perto"><img class="foto" src="midia/calazans.webp" width="112" height="112" alt="Foto do Calazans"></div>
+  <div data-vem="baixo"><div><h1>Calazans</h1><p>Me conte o seu projeto e eu te digo como a IA pode ajudar</p></div></div>
+  <ul class="redes" data-vem="baixo">
+    <li><a href="https://www.instagram.com/calazans.ia/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.700"/><path d="M16.600 7.400h.01"/></svg></a></li>
+    <li><a href="https://wa.me/5521976352321" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 18.800zM9.200 8.700c-.5 2.700 3.300 6.500 6 6l.3-1.700-1.900-.8-.9.900a5 5 0 0 1-1.900-1.900l.9-.9-.8-1.900z"/></svg></a></li>
+    <li><button type="button" data-conversa="carta" aria-label="Mandar um e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg></button></li>
+  </ul>
 </header>
 
-<!-- ========== Quadrados ========== -->
-<nav class="quadros" aria-label="Contato e conteúdo">
-  <a class="q-mentoria" href="mentoria.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v10.500h-8.500L7 20v-4H4zM8.500 10.700h7"/></svg><span><b>Mentoria</b>Me conte o seu projeto</span></a>
-  <a class="q-repos" href="repositorios.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7.500 4 12l4.500 4.500M15.500 7.500 20 12l-4.500 4.500M13.300 5l-2.600 14"/></svg><span><b>Repositórios</b>Grátis, com busca</span></a>
-  <a class="q-zap" href="https://wa.me/5521976352321"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 18.800zM9.200 8.700c-.5 2.700 3.300 6.500 6 6l.3-1.700-1.900-.8-.9.900a5 5 0 0 1-1.900-1.900l.9-.9-.8-1.900z"/></svg><span><b>WhatsApp</b>Fale comigo</span></a>
-  <a class="q-insta" href="https://www.instagram.com/calazans.ia/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.700"/><path d="M16.600 7.400h.01"/></svg><span><b>Instagram</b>@calazans.ia</span></a>
-</nav>
+<div data-vem="baixo"><button type="button" class="chamada" data-conversa="mentoria">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v10.500h-8.500L7 20v-4H4zM8.500 10.700h7"/></svg>
+  <span><b>Como posso ajudar o seu negócio?</b>Uma conversa rápida sobre o seu projeto</span>
+  <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5.500-5.500L18 12l-5.500 5.500"/></svg></i>
+</button></div>
 
-<!-- ========== E-mail ========== -->
-<section class="carta" aria-labelledby="t-carta">
-  <form id="carta" novalidate>
-    <h2 id="t-carta">Me mande um e-mail</h2>
-    <div class="dupla">
-      <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" maxlength="120" required></div>
-      <div class="campo"><label for="email">Seu e-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
-    </div>
-    <div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="5" maxlength="4000" required></textarea></div>
-    <div class="mel" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div>
-    <p class="erro" role="alert"></p>
-    <button class="bt" id="vai">Mandar e-mail</button>
-  </form>
-  <div class="foi" tabindex="-1" hidden><h2>Mensagem enviada.</h2><p>Vou responder no seu e-mail.</p></div>
+<!-- ========== Produtos: ainda sem link, só "Em breve" ========== -->
+<section aria-labelledby="t-breve">
+  <h2 id="t-breve">O que vem por aí</h2>
+  <ul class="produtos">
+    <li data-vem="esq"><div><img src="painel/midia/estilos/aluguel.webp" width="360" height="640" alt="" loading="lazy"><h3>Painel de Reels</h3><span class="breve">Em breve</span></div></li>
+    <li data-vem="dir"><div><img src="midia/video-pronto.webp" width="360" height="640" alt="" loading="lazy"><h3>Skill de edição de vídeo</h3><span class="breve">Em breve</span></div></li>
+  </ul>
 </section>
+
+<div data-vem="esq"><a class="linha" href="repositorios.html">
+  <img src="painel/midia/estilos/mapas.webp" width="72" height="72" alt="" loading="lazy">
+  <span><b>Repositórios grátis</b>As ferramentas dos meus vídeos, com busca</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg>
+</a></div>
+
+<section class="zap" data-vem="dir"><div>
+  <svg class="fundo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 18.800z"/></svg>
+  <h2>WhatsApp</h2><p>+55 21 97635-2321</p>
+  <a href="https://wa.me/5521976352321">Iniciar conversa</a>
+</div></section>
+
+<section aria-labelledby="t-insta">
+  <h2 id="t-insta"><a href="https://www.instagram.com/calazans.ia/">@calazans.ia</a></h2>
+  <div data-vem="dir"><a class="videos" href="https://www.instagram.com/calazans.ia/" aria-label="Ver os vídeos no Instagram"><img src="painel/midia/estilos/genia.webp" width="360" height="640" alt="" loading="lazy"><img src="painel/midia/estilos/wifi.webp" width="360" height="640" alt="" loading="lazy"><img src="painel/midia/estilos/bombar.webp" width="360" height="640" alt="" loading="lazy"></a></div>
+  <div data-vem="esq"><a class="videos" href="https://www.instagram.com/calazans.ia/" tabindex="-1" aria-hidden="true"><img src="painel/midia/estilos/leis.webp" width="360" height="640" alt="" loading="lazy"><img src="painel/midia/estilos/youtube.webp" width="360" height="640" alt="" loading="lazy"><img src="painel/midia/estilos/ultron.webp" width="360" height="640" alt="" loading="lazy"></a></div>
+</section>
+
+<div data-vem="baixo"><button type="button" class="linha" data-conversa="carta">
+  <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="m4.500 7.500 7.500 6 7.500-6"/></svg>
+  <span><b>Me mande um e-mail</b>contato@calazans.pro</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg>
+</button></div>
+<noscript><p>Para falar comigo, use o WhatsApp ou escreva para contato@calazans.pro.</p></noscript>
 </main>
-<script src="carta.js?v=2"></script>
+
+<!-- ========== Conversa: as perguntas ficam em conversa.js ========== -->
+<dialog id="conversa" aria-labelledby="t-conversa">
+  <header><img src="midia/calazans.webp" width="44" height="44" alt=""><div><h2 id="t-conversa">Calazans</h2><p>Mensagens automáticas</p></div><button type="button" id="fecha" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.500 6.500 11 11m0-11-11 11"/></svg></button></header>
+  <div id="falas" role="log" aria-live="polite" tabindex="-1"></div>
+  <form id="escreve" novalidate>
+    <p class="erro" role="alert"></p>
+    <label class="so-leitor" for="resposta">Sua resposta</label>
+    <textarea id="resposta" rows="1" disabled></textarea>
+    <button aria-label="Enviar" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M6 11.500l6-6 6 6"/></svg></button>
+    <div class="mel" aria-hidden="true"><label>Não preencha<input id="site" tabindex="-1" autocomplete="off"></label></div>
+  </form>
+</dialog>
+<script src="conversa.js?v=1"></script>
 </body>
 </html>
