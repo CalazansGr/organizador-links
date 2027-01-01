@@ -14,6 +14,7 @@ Todas as páginas do @calazans.ia ficam aqui. HTML, CSS e JavaScript puros: não
 Repositórios e Máquina de Reels usam `estilo.css` e `midia/`. A inicial tem o seu `inicio.css`. As imagens `midia/breve-*.webp` são geradas fora daqui, em `LOJA IA/identidade/em-breve`. As do painel têm os seus, dentro de `painel/`.
 
 - **Lista de espera:** o formulário fica em `painel/index.html` (`#espera`) e envia para `ENVIO`, no começo de `painel/venda.js`. O painel não é vendido.
+- **Favicon:** o bigode preto no laranja, igual em todas as páginas: `favicon.svg`, `favicon.ico` e `apple-touch-icon.png` (ícone no iPhone).
 - **Aparecer no Google:** apague a linha `noindex` de cada página.
 - **Ver no computador:** `python -m http.server 8791` e abra http://localhost:8791/. Abrindo o arquivo direto, os vídeos da página do painel não funcionam.
 - Os endereços antigos (`calazansgr.github.io/painel-reels-vendas`) trazem a pessoa para cá.
