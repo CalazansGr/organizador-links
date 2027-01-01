@@ -4,7 +4,7 @@ Todas as páginas do @calazans.ia ficam aqui. HTML, CSS e JavaScript puros: não
 
 | Endereço | Arquivos | O que é |
 |---|---|---|
-| [calazans.pro](https://calazans.pro) | `index.html`, `inicio.css`, `conversa.js` | Página da bio. "Como posso ajudar o seu negócio?" e "Me mande um e-mail" abrem uma conversa. **As perguntas ficam em `ROTEIROS`, em `conversa.js`.** Os produtos estão como "Em breve", sem link |
+| [calazans.pro](https://calazans.pro) | `index.html`, `inicio.css`, `conversa.js` | Página da bio. "Como posso ajudar o seu negócio?" e "Me mande um e-mail" abrem uma conversa. **As perguntas ficam em `ROTEIROS`, em `conversa.js`.** Hoje é a **v2**, sem o bloco "O que vem por aí" (Painel de Reels e Edição de vídeo, em breve). A v1, com o bloco, está na marca `v1` do git; o estilo e as imagens dele continuam aqui |
 | [/mentoria](https://calazans.pro/mentoria) | `mentoria.html` | Só leva para `calazans.pro/#mentoria`, que já abre a conversa |
 | [/repositorios](https://calazans.pro/repositorios) | `repositorios.html`, `entrar.js`, `busca.js`, `repos.js` | Cadastro que abre a lista, com busca: uma pergunta por vez e quatro repositórios à mostra (`AMOSTRA`, em `entrar.js`). **A lista fica em `repos.js`**: postou outro, copie uma linha |
 | [/maquina-de-reels](https://calazans.pro/maquina-de-reels) | `maquina-de-reels.html` | Produtos, com a dificuldade de 0 a 5 (`data-nota`) |
